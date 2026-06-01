@@ -1,0 +1,391 @@
+<!-- Vista Administración de Usuarios — parcial para padmin.html -->
+<style>
+    .usr-wrap h2  { color: #fff; font-weight: 800; }
+    .usr-wrap p   { color: #93c5fd; }
+
+    /* Subtitulo con mas contraste que .text-muted */
+    .usr-wrap .page-subtitle {
+        color: #94a3b8;
+        font-size: 0.92rem;
+        font-weight: 500;
+    }
+
+    /* Linea separadora con gradiente azul sutil */
+    .usr-wrap .divider-azul {
+        height: 1px;
+        border: none;
+        background: linear-gradient(90deg,
+            transparent 0%,
+            rgba(77,159,255,0.4) 20%,
+            rgba(77,159,255,0.4) 80%,
+            transparent 100%);
+        margin: 0 0 24px 0;
+    }
+    .usr-wrap #lbl_total { color: #4d9fff; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.03em; }
+
+    /* Inputs */
+    .usr-wrap .form-control, .usr-wrap .input-group-text {
+        background-color: #061421; border-color: rgba(8,52,102,0.4); color: #e2e8f0;
+    }
+    .usr-wrap .form-control::placeholder { color: #64748b; }
+    .usr-wrap .form-control:focus { background-color: #061421; border-color: #083466; color: #e2e8f0; box-shadow: 0 0 0 2px rgba(8,52,102,0.4); }
+
+    /* Card y tabla */
+    .usr-wrap .card { background-color: #0a1d2e; border: 1px solid rgba(8,52,102,0.3) !important; border-radius: 0.75rem; overflow: hidden; }
+    .usr-wrap .card-footer { background-color: #0a1d2e; border-top: 1px solid rgba(8,52,102,0.3); }
+    .usr-wrap .table { color: #e2e8f0; margin-bottom: 0; }
+    .usr-wrap .table thead.thead-light th { background-color: rgba(8,52,102,0.5); color: #4d9fff; border-bottom: 1px solid rgba(8,52,102,0.4); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+    .usr-wrap .table tbody tr { background-color: #061421 !important; }
+    .usr-wrap .table tbody tr:nth-child(even) { background-color: #0a1d2e !important; }
+    .usr-wrap .table td, .usr-wrap .table th { border-color: rgba(8,52,102,0.2); vertical-align: middle; }
+    .usr-wrap .table-hover tbody tr:hover { background-color: rgba(37,99,235,0.15) !important; }
+
+    /* Badges */
+    .usr-wrap .badge { font-size: 0.7rem; font-weight: 700; padding: 4px 10px; border-radius: 9999px; text-transform: uppercase; }
+    .usr-wrap .badge-primary   { background-color: rgba(8,52,102,0.5);   color: #93c5fd; border: 1px solid rgba(8,52,102,0.6); }
+    .usr-wrap .badge-secondary { background-color: rgba(100,116,139,0.2); color: #cbd5e1; border: 1px solid rgba(100,116,139,0.3); }
+    .usr-wrap .badge-success   { background-color: rgba(34,197,94,0.1);   color: #4ade80; border: 1px solid rgba(34,197,94,0.2); }
+    .usr-wrap .badge-danger    { background-color: rgba(239,68,68,0.1);   color: #f87171; border: 1px solid rgba(239,68,68,0.2); }
+
+    /* Botones */
+    .usr-wrap .btn-primary  { background-color: #083466; border-color: #083466; font-weight: 600; border-radius: 0.5rem; }
+    .usr-wrap .btn-primary:hover { background-color: #0a4a8a; }
+    .usr-wrap .btn-secondary { background-color: rgba(100,116,139,0.2); border-color: rgba(100,116,139,0.3); color: #cbd5e1; }
+    .usr-wrap .btn-outline-primary { border-color: #083466; color: #93c5fd; }
+    .usr-wrap .btn-outline-primary:hover { background-color: rgba(8,52,102,0.3); color: #fff; }
+    .usr-wrap .btn-outline-warning { border-color: #ec5b13; color: #ec5b13; }
+    .usr-wrap .btn-outline-danger  { border-color: #ef4444; color: #f87171; }
+
+    /* Modal — sin .usr-wrap porque Bootstrap renderiza el modal en el body */
+    #modal_crear .modal-content,
+    #modal_editar .modal-content {
+        background-color: #0a1d2e;
+        border: 1px solid rgba(8,52,102,0.3);
+        color: #e2e8f0;
+    }
+    #modal_crear .modal-header,
+    #modal_editar .modal-header {
+        border-bottom: 1px solid rgba(8,52,102,0.3);
+    }
+    #modal_crear .modal-footer,
+    #modal_editar .modal-footer {
+        border-top: 1px solid rgba(8,52,102,0.3);
+    }
+    #modal_crear .modal-title,
+    #modal_editar .modal-title {
+        color: #f1f5f9;
+        font-weight: 700;
+    }
+    #modal_crear .close,
+    #modal_editar .close {
+        color: #94a3b8;
+        text-shadow: none;
+        opacity: 0.7;
+    }
+    #modal_crear .close:hover,
+    #modal_editar .close:hover {
+        color: #fff;
+        opacity: 1;
+    }
+    #modal_crear label,
+    #modal_editar label {
+        color: #94a3b8;
+        font-size: 0.78rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 6px;
+    }
+    /* Inputs dentro del modal */
+    #modal_crear .form-control,
+    #modal_editar .form-control {
+        background-color: #061421;
+        border-color: rgba(8,52,102,0.4);
+        color: #e2e8f0;
+    }
+    #modal_crear .form-control::placeholder,
+    #modal_editar .form-control::placeholder {
+        color: #64748b;
+    }
+    #modal_crear .form-control:focus,
+    #modal_editar .form-control:focus {
+        background-color: #061421;
+        border-color: #4d9fff;
+        color: #e2e8f0;
+        box-shadow: 0 0 0 2px rgba(77,159,255,0.2);
+    }
+    /* Input-group prepend (los iconos a la izquierda) */
+    #modal_crear .input-group-text,
+    #modal_editar .input-group-text {
+        background-color: #061421;
+        border-color: rgba(8,52,102,0.4);
+        color: #4d9fff;
+    }
+    /* Opciones del select */
+    #modal_crear select option,
+    #modal_editar select option {
+        background-color: #0a1d2e;
+        color: #e2e8f0;
+    }
+
+    /* DataTables — tema oscuro */
+    .usr-wrap .dataTables_wrapper .dataTables_filter input {
+        background-color: #061421; border: 1px solid rgba(8,52,102,0.4); color: #e2e8f0;
+        border-radius: 0.4rem; padding: 4px 8px; margin-left: 6px;
+    }
+    .usr-wrap .dataTables_wrapper .dataTables_filter label { color: #94a3b8; }
+    .usr-wrap .dataTables_wrapper .dataTables_info { color: #94a3b8; font-size: 0.82rem; padding-top: 10px; }
+    .usr-wrap .dataTables_wrapper .dataTables_paginate { padding-top: 8px; }
+    .usr-wrap .dataTables_wrapper .dataTables_paginate .paginate_button {
+        color: #93c5fd !important; border-radius: 0.4rem !important; border: none !important;
+    }
+    .usr-wrap .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+        background: rgba(8,52,102,0.4) !important; color: #fff !important; border: none !important;
+    }
+    .usr-wrap .dataTables_wrapper .dataTables_paginate .paginate_button.current,
+    .usr-wrap .dataTables_wrapper .dataTables_paginate .paginate_button.current:hover {
+        background: #083466 !important; color: #fff !important; border: none !important;
+    }
+    .usr-wrap .dataTables_wrapper .dataTables_paginate .paginate_button.disabled,
+    .usr-wrap .dataTables_wrapper .dataTables_paginate .paginate_button.disabled:hover {
+        color: #475569 !important;
+    }
+    .usr-wrap .dataTables_wrapper .dataTables_processing {
+        background-color: #0a1d2e; color: #4d9fff; border: 1px solid rgba(8,52,102,0.3);
+    }
+    .usr-wrap .dataTables_scrollHead { background-color: #0a1d2e; }
+    .usr-wrap .dataTables_scrollBody { background-color: #061421; }
+
+    .usr-wrap .toggle-estado {
+        display: inline-flex; gap: 0; border-radius: 0.5rem; overflow: hidden;
+        border: 1px solid rgba(8,52,102,0.4);
+    }
+    .usr-wrap .toggle-estado button {
+        padding: 6px 16px; border: none; background: #061421; color: #94a3b8;
+        font-size: 0.82rem; font-weight: 700; cursor: pointer; transition: all 0.2s;
+    }
+    .usr-wrap .toggle-estado button.active.activo   { background: #16a34a; color: #fff; }
+    .usr-wrap .toggle-estado button.active.inactivo { background: #dc2626; color: #fff; }
+    .usr-wrap .toggle-estado button:hover:not(.active) { background: rgba(8,52,102,0.3); color: #fff; }
+
+    .usr-wrap .wrap-buscador {
+        display: flex; gap: 12px; align-items: center; margin-bottom: 12px;
+        flex-wrap: wrap;
+    }
+    .usr-wrap .wrap-buscador .label-busqueda {
+        color: #94a3b8; font-size: 0.82rem; font-weight: 700;
+        text-transform: uppercase; margin: 0;
+    }
+
+    .usr-wrap .select2-container--default .select2-selection--single {
+        background-color: #061421;
+        border: 1px solid rgba(8,52,102,0.4);
+        color: #e2e8f0; height: 38px;
+        border-radius: 0.4rem;
+    }
+    .usr-wrap .select2-container--default .select2-selection--single .select2-selection__rendered {
+        color: #e2e8f0; line-height: 38px; padding-left: 12px;
+    }
+    .usr-wrap .select2-container--default .select2-selection--single .select2-selection__arrow { height: 38px; }
+    .usr-wrap .select2-container--default .select2-selection--single .select2-selection__placeholder { color: #64748b; }
+    .select2-dropdown {
+        background-color: #0a1d2e !important;
+        border: 1px solid rgba(8,52,102,0.4) !important;
+        color: #e2e8f0 !important;
+    }
+    .select2-search--dropdown .select2-search__field {
+        background-color: #061421 !important; color: #e2e8f0 !important;
+        border: 1px solid rgba(8,52,102,0.4) !important;
+    }
+    .select2-results__option { color: #e2e8f0 !important; }
+    .select2-container--default .select2-results__option--highlighted[aria-selected] {
+        background-color: #083466 !important; color: #fff !important;
+    }
+    .select2-container--default .select2-results__option[aria-selected=true] {
+        background-color: rgba(8,52,102,0.4) !important;
+    }
+</style>
+
+<div class="usr-wrap container-fluid mt-4">
+
+    <!-- Page Header -->
+    <div class="row align-items-center mb-3">
+        <div class="col-md-8">
+            <h2 class="font-weight-bold mb-1">Administración de Usuarios</h2>
+            <p class="page-subtitle mb-0">Gestiona los accesos y roles de la plataforma.</p>
+        </div>
+        <div class="col-md-4 text-md-right mt-2 mt-md-0">
+            <button class="btn btn-primary" data-toggle="modal" data-target="#modal_crear">
+                <i class="fas fa-user-plus mr-1"></i> Agregar usuario
+            </button>
+        </div>
+    </div>
+    <!-- Linea separadora con gradiente azul -->
+    <hr class="divider-azul">
+
+    <div class="wrap-buscador">
+        <span class="label-busqueda">Buscar:</span>
+        <select id="buscador_usuario" style="width: 320px;">
+            <option></option>
+        </select>
+
+        <div class="toggle-estado">
+            <button type="button" id="btn_activos"   class="active activo">Activos</button>
+            <button type="button" id="btn_inactivos" class="inactivo">Inactivos</button>
+        </div>
+
+        <button type="button" id="btn_limpiar" class="btn btn-sm btn-secondary" style="margin-left:auto;">
+            Limpiar filtro
+        </button>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card border">
+                <div class="table-responsive">
+                    <table id="tabla_usuarios" class="table table-hover mb-0">
+                        <thead class="thead-light">
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Correo electrónico</th>
+                                <th class="text-center">Rol</th>
+                                <th class="text-center">Estado</th>
+                                <th>Fecha registro</th>
+                                <th class="text-right">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tb_usuarios"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Modal Crear Usuario -->
+<div class="modal fade" id="modal_crear" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="fas fa-user-plus mr-2"></i>Nuevo usuario</h5>
+            </div>
+            <form id="form_crear" autocomplete="off">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>Nombre completo</label>
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <div class="input-group-text"><i class="fas fa-user"></i></div>
+                            </div>
+                            <input type="text" id="crear_nombre" class="form-control" placeholder="Ej. Roberto González" required/>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Correo electrónico</label>
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <div class="input-group-text"><i class="fas fa-envelope"></i></div>
+                            </div>
+                            <input type="email" id="crear_correo" class="form-control" placeholder="usuario@ucad.edu.sv" required/>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Nombre de usuario</label>
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <div class="input-group-text"><i class="fas fa-at"></i></div>
+                            </div>
+                            <input type="text" id="crear_usuario" class="form-control" placeholder="Ej. Aleman2015" required/>
+                        </div>
+                    </div>
+                   
+                    <div class="form-group">
+                        <label>Rol</label>
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <div class="input-group-text"><i class="fas fa-shield-alt"></i></div>
+                            </div>
+                            <select id="crear_rol" class="form-control" required>
+                                <option value="">-- Selecciona un rol --</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-save mr-1"></i>Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Editar Usuario -->
+<div class="modal fade" id="modal_editar" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="fas fa-edit mr-2"></i>Editar usuario</h5>
+            </div>
+            <form id="form_editar" autocomplete="off">
+                <input type="hidden" id="editar_id"/>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>Nombre completo</label>
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <div class="input-group-text"><i class="fas fa-user"></i></div>
+                            </div>
+                            <input type="text" id="editar_nombre" class="form-control" required/>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Correo electrónico</label>
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <div class="input-group-text"><i class="fas fa-envelope"></i></div>
+                            </div>
+                            <input type="email" id="editar_correo" class="form-control" required/>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Nombre de usuario</label>
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <div class="input-group-text"><i class="fas fa-at"></i></div>
+                            </div>
+                            <input type="text" id="editar_usuario" class="form-control" required/>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Nueva contraseña <small class="text-muted">(dejar vacío para no cambiar)</small></label>
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <div class="input-group-text"><i class="fas fa-lock"></i></div>
+                            </div>
+                            <input type="password" id="editar_password" class="form-control" placeholder="Nueva contraseña"/>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Rol</label>
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <div class="input-group-text"><i class="fas fa-shield-alt"></i></div>
+                            </div>
+                            <select id="editar_rol" class="form-control" required>
+                                <option value="">-- Selecciona un rol --</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" onclick="guardar_edicion()"><i class="fas fa-save mr-1"></i>Actualizar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+

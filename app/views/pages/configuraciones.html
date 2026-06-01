@@ -1,0 +1,376 @@
+<style>
+    :root {
+        --primary:  #083466;
+        --accent:   #ec5b13;
+        --bg-dark:  #061421;
+        --surface:  #0a1d2e;
+        --border:   rgba(8, 52, 102, 0.3);
+    }
+    .page-title    { font-size: 1.75rem; font-weight: 700; color: #f1f5f9; }
+
+    /* Subtitulo con mas contraste */
+    .page-subtitle {
+        color: #94a3b8;
+        font-size: 0.92rem;
+        font-weight: 500;
+        margin-top: 0.2rem;
+    }
+
+    /* Linea separadora con gradiente azul sutil */
+    .divider-azul {
+        height: 1px;
+        border: none;
+        background: linear-gradient(90deg,
+            transparent 0%,
+            rgba(77,159,255,0.4) 20%,
+            rgba(77,159,255,0.4) 80%,
+            transparent 100%);
+        margin: 0 0 24px 0;
+    }
+
+    .config-card {
+        background-color: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        overflow: hidden;
+        margin-bottom: 1.5rem;
+    }
+    .card-header-custom {
+        padding: 1rem 1.5rem;
+        border-bottom: 1px solid var(--border);
+        background-color: var(--surface);
+    }
+    .card-header-custom h3 {
+        font-size: 1rem; font-weight: 600; margin: 0;
+        color: #f1f5f9; display: flex; align-items: center; gap: 0.5rem;
+    }
+    .text-primary-custom { color: #93c5fd; }
+
+    /* Mismo estilo que el boton "Agregar usuario" de usuarios.html */
+    .btn-primary-custom {
+        background-color: #083466;
+        border: 1px solid #083466;
+        color: #fff;
+        border-radius: 0.5rem;
+        font-size: 0.85rem;
+        font-weight: 600;
+        padding: 0.45rem 1rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        text-decoration: none;
+        cursor: pointer;
+    }
+    .btn-primary-custom:hover {
+        background-color: #0a4a8a;
+        border-color: #0a4a8a;
+        color: #fff;
+        text-decoration: none;
+    }
+    /* Quita el glow azul de Bootstrap en focus/active */
+    .btn-primary-custom:focus,
+    .btn-primary-custom:active,
+    .btn-primary-custom:focus:active {
+        outline: none;
+        box-shadow: none;
+        background-color: #0a4a8a;
+        border-color: #0a4a8a;
+    }
+
+    .config-table { color: #e2e8f0; }
+    .config-table thead th {
+        background-color: rgba(8,52,102,0.25); color: #93c5fd;
+        font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+        letter-spacing: 0.08em; border-bottom: 1px solid var(--border);
+    }
+    .config-table td, .config-table th { border-color: var(--border); vertical-align: middle; padding: 0.85rem 1.25rem; }
+    .config-table tbody tr:hover { background-color: rgba(8,52,102,0.12); }
+    .config-table strong { color: #f1f5f9; }
+
+    .btn-action {
+        background: none; border: none; padding: 4px 6px;
+        cursor: pointer; color: #64748b; border-radius: 0.4rem; transition: all 0.15s;
+    }
+    .btn-action.edit:hover { background-color: rgba(8,52,102,0.2); color: #93c5fd; }
+
+    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+    .dot-green  { background-color: #4ade80; }
+    .dot-yellow { background-color: #fbbf24; }
+    .dot-gray   { background-color: #64748b; }
+
+    /* Modales */
+    .modal-content  { background-color: var(--surface); border: 1px solid var(--border); color: #e2e8f0; }
+    .modal-header   { border-bottom: 1px solid var(--border); }
+    .modal-footer   { border-top: 1px solid var(--border); }
+    .modal-title    { color: #f1f5f9; font-size: 0.95rem; }
+    .modal .close   { color: #94a3b8; }
+    .modal label    { color: #94a3b8; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; }
+    .modal .form-control {
+        background-color: var(--bg-dark); border-color: var(--border); color: #e2e8f0;
+    }
+    .modal .form-control::placeholder { color: #64748b; }
+    .modal .form-control:focus {
+        background-color: var(--bg-dark); border-color: var(--primary);
+        color: #e2e8f0; box-shadow: 0 0 0 2px rgba(8,52,102,0.35);
+    }
+    .modal .btn-secondary { background-color: rgba(100,116,139,0.2); border-color: rgba(100,116,139,0.3); color: #cbd5e1; }
+    .modal .btn-primary   { background-color: var(--primary); border-color: var(--primary); font-weight: 600; }
+    .modal .btn-primary:hover { background-color: #0a4a8a; }
+
+    table.config-table > tbody > tr > td { background-color: #061421 !important; color: #e2e8f0 !important; }
+
+    /* Indicador "Cargando..." con tema dark */
+    .dataTables_wrapper .dataTables_processing {
+        background-color: var(--surface) !important;
+        color: #4d9fff !important;
+        border: 1px solid var(--border) !important;
+        border-radius: 0.4rem;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+
+</style>
+
+<div class="container py-4">
+
+    <!-- Encabezado -->
+    <div class="row mb-3">
+        <div class="col-12">
+            <h2 class="page-title">Configuraciones del Sistema</h2>
+            <p class="page-subtitle">Gestione los parámetros globales del centro de soporte de UCAD.</p>
+        </div>
+    </div>
+    <!-- Linea separadora con gradiente azul -->
+    <hr class="divider-azul">
+
+    <!-- Categorías -->
+    <div class="row">
+        <div class="col-12">
+            <div class="config-card">
+                <div class="card-header-custom d-flex justify-content-between align-items-center">
+                    <h3><i class="fas fa-tags text-primary-custom"></i> Categorías de Tickets</h3>
+                    <button type="button" class="btn-primary-custom" data-toggle="modal" data-target="#modal_crear_cat">
+                        <i class="fas fa-plus"></i> Agregar Categoría
+                    </button>
+                </div>
+                <div class="table-responsive">
+                    <table id="tabla_categorias" class="table config-table mb-0">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th class="text-right">Acciones</th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Prioridades + Estados -->
+    <div class="row">
+
+        <!-- Prioridades -->
+        <div class="col-md-6">
+            <div class="config-card">
+                <div class="card-header-custom d-flex justify-content-between align-items-center">
+                    <h3><i class="fas fa-flag text-primary-custom"></i> Niveles de Prioridad</h3>
+                    <button type="button" class="btn-primary-custom" data-toggle="modal" data-target="#modal_crear_pri">
+                        <i class="fas fa-plus"></i> Agregar
+                    </button>
+                </div>
+                <div class="table-responsive">
+                    <table id="tabla_prioridades" class="table config-table mb-0">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Nivel</th>
+                                <th class="text-right">Acciones</th>
+                            </tr>
+                        </thead>
+                     
+                    </table>
+                </div>
+                
+            </div>
+        </div>
+
+        <!-- Estados -->
+        <div class="col-md-6">
+            <div class="config-card">
+                <div class="card-header-custom d-flex justify-content-between align-items-center">
+                    <h3><i class="fas fa-list-alt text-primary-custom"></i> Estados del Ticket</h3>
+                    <button type="button" class="btn-primary-custom" data-toggle="modal" data-target="#modal_crear_est">
+                        <i class="fas fa-plus"></i> Agregar
+                    </button>
+                </div>
+                <div class="table-responsive">
+                    <table id="tabla_estados" class="table config-table mb-0">
+                        <thead>
+                            <tr>
+                                <th>Estado</th>
+                                <th class="text-right">Acciones</th>
+                            </tr>
+                        </thead>
+                        
+                    </table>
+                </div>
+                
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- ══ MODAL CREAR CATEGORÍA ══ -->
+<div class="modal fade" id="modal_crear_cat" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="fas fa-tags mr-2"></i>Nueva Categoría</h5>
+            </div>
+            <form id="form_crear_cat" autocomplete="off">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>Nombre</label>
+                        <input type="text" id="crear_cat_nombre" class="form-control" placeholder="Ej. Hardware" required/>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-save mr-1"></i>Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ══ MODAL EDITAR CATEGORÍA ══ -->
+<div class="modal fade" id="modal_editar_cat" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="fas fa-edit mr-2"></i>Editar Categoría</h5>
+            </div>
+            <form id="form_editar_cat" autocomplete="off">
+                <input type="hidden" id="editar_cat_id"/>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>Nombre</label>
+                        <input type="text" id="editar_cat_nombre" class="form-control" required/>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-save mr-1"></i>Actualizar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<!-- ══ MODAL CREAR ESTADO ══ -->
+<div class="modal fade" id="modal_crear_est" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="fas fa-list-alt mr-2"></i>Nuevo Estado</h5>
+            </div>
+            <form id="form_crear_est" autocomplete="off">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>Nombre</label>
+                        <input type="text" id="crear_est_nombre" class="form-control" placeholder="Ej. En Progreso" required/>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-save mr-1"></i>Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ══ MODAL EDITAR ESTADO ══ -->
+<div class="modal fade" id="modal_editar_est" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="fas fa-edit mr-2"></i>Editar Estado</h5>
+            </div>
+            <form id="form_editar_est" autocomplete="off">
+                <input type="hidden" id="editar_est_id"/>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>Nombre</label>
+                        <input type="text" id="editar_est_nombre" class="form-control" required/>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-save mr-1"></i>Actualizar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<!-- ══ MODAL CREAR PRIORIDAD ══ -->
+<div class="modal fade" id="modal_crear_pri" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="fas fa-flag mr-2"></i>Nueva Prioridad</h5>
+            </div>
+            <form id="form_crear_pri" autocomplete="off">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>Nombre</label>
+                        <input type="text" id="crear_pri_nombre" class="form-control" placeholder="Ej. Alta" required/>
+                    </div>
+                    <div class="form-group">
+                        <label>Nivel <small class="text-muted">(1 = más urgente)</small></label>
+                        <input type="number" id="crear_pri_nivel" class="form-control" min="1" placeholder="Ej. 1" required/>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-save mr-1"></i>Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ══ MODAL EDITAR PRIORIDAD ══ -->
+<div class="modal fade" id="modal_editar_pri" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="fas fa-edit mr-2"></i>Editar Prioridad</h5>
+            </div>
+            <form id="form_editar_pri" autocomplete="off">
+                <input type="hidden" id="editar_pri_id"/>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>Nombre</label>
+                        <input type="text" id="editar_pri_nombre" class="form-control" required/>
+                    </div>
+                    <div class="form-group">
+                        <label>Nivel <small class="text-muted">(1 = más urgente)</small></label>
+                        <input type="number" id="editar_pri_nivel" class="form-control" min="1" required/>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-save mr-1"></i>Actualizar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
